@@ -1193,6 +1193,44 @@ select:focus-visible {
   white-space: pre-line;
 }
 
+.project-gallery {
+  margin-top: 1.5rem;
+}
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.project-gallery-grid figure {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #0b0f14;
+}
+
+.project-gallery-grid img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.project-gallery-grid figcaption {
+  padding: .55rem .65rem;
+  color: var(--muted);
+  font-size: .62rem;
+  line-height: 1.5;
+}
+
+.gallery-error {
+  color: #edc783;
+  font-size: .72rem;
+  line-height: 1.6;
+}
+
 .dialog-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1289,6 +1327,40 @@ select:focus-visible {
 
 .form-wide {
   grid-column: 1 / -1;
+}
+
+.gallery-editor {
+  display: grid;
+  gap: .75rem;
+}
+
+.gallery-editor > .muted {
+  margin: 0;
+}
+
+.gallery-editor-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  background: #0b0f14;
+}
+
+.gallery-editor-item > img {
+  width: 76px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.gallery-editor-item label {
+  min-width: 0;
+}
+
+.gallery-editor-item .button {
+  min-width: 36px;
+  padding: .55rem;
 }
 
 .admin-form .check-label {
@@ -1398,6 +1470,22 @@ select:focus-visible {
   .education-section {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-editor-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .gallery-editor-item > img {
+    width: 64px;
+    height: 56px;
+  }
+
+  .gallery-editor-item .form-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
 }
 

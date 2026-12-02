@@ -344,6 +344,46 @@ function ProjectDialog({ project, onClose }) {
   const projectUrl = validExternalUrl(project.project_url || project.projectUrl)
   const sourceUrl = validExternalUrl(project.source_url || project.sourceUrl)
   const details = project.details || ''
+  const [gallery, setGallery] = useState([])
+  const [galleryError, setGalleryError] = useState('')
+  const [galleryLoading, setGalleryLoading] = useState(false)
+
+  useEffect(() => {
+    setGallery([])
+    setGalleryError('')
+    if (!supabase || !project.id) {
+      setGalleryLoading(false)
+      return undefined
+    }
+    let active = true
+    setGalleryLoading(true)
+    supabase
+      .from('project_images')
+      .select('storage_path, alt_text, sort_order')
+      .eq('project_id', project.id)
+      .order('sort_order')
+      .order('created_at')
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) {
+          setGalleryError(`Could not load project images: ${error.message}`)
+        } else {
+          setGallery((data ?? []).map((image) => ({
+            ...image,
+            url: supabase.storage.from('project-images').getPublicUrl(image.storage_path).data.publicUrl,
+          })))
+        }
+        setGalleryLoading(false)
+      })
+      .catch((error) => {
+        if (!active) return
+        setGalleryError(`Could not load project images: ${error.message}`)
+        setGalleryLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [project.id, project.title])
 
   return (
     <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => {
@@ -360,6 +400,22 @@ function ProjectDialog({ project, onClose }) {
         <div className="dialog-details">
           {details.split(/\n\s*\n/).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
+        {(galleryLoading || galleryError || gallery.length > 0) && (
+          <section className="project-gallery" aria-label={`${project.title} project images`}>
+            {galleryLoading && <p className="muted">Loading project images…</p>}
+            {galleryError && <p className="gallery-error" role="status">{galleryError}</p>}
+            {gallery.length > 0 && (
+              <div className="project-gallery-grid">
+                {gallery.map((image) => (
+                  <figure key={image.storage_path}>
+                    <img src={image.url} alt={image.alt_text} loading="lazy" />
+                    {image.alt_text && <figcaption>{image.alt_text}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
         <div className="dialog-actions">
           {projectUrl && <a className="button" href={projectUrl} target="_blank" rel="noreferrer">Visit project <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>}
           {sourceUrl && <a className="button button--quiet" href={sourceUrl} target="_blank" rel="noreferrer">Source code <i className="uil uil-github" aria-hidden="true" /></a>}

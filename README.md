@@ -14,13 +14,15 @@ The public portfolio and its original featured projects work without Supabase. S
 
 ## Supabase project editor
 
-1. Create a Supabase project and run [`supabase/schema.sql`](./supabase/schema.sql) in its SQL editor.
+1. For a new Supabase project, run [`supabase/schema.sql`](./supabase/schema.sql) and then [`supabase/project-gallery.sql`](./supabase/project-gallery.sql) in its SQL editor. If the portfolio schema is already installed, run only the additive gallery migration.
 2. In Authentication, disable public sign-ups and create or invite the portfolio editor account.
 3. In Authentication → Users, set that user's **app metadata** to `{"role":"admin"}`. Do not put this role in user-editable metadata.
 4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env` for local work and in the VPS build environment.
 5. Build the site after setting those variables. The Supabase anon/publishable key is intended for browser use; the service-role key must never be added to this app.
 
 The SQL policies allow public reads of published projects, but only authenticated users with the trusted `app_metadata.role = admin` claim can manage projects or upload project images.
+
+The admin editor keeps the cover image separate and supports up to 10 additional gallery images per project (5 MB each), with descriptions and ordering controls. Gallery images appear in the React project details dialog. When applying the gallery migration to an existing Supabase project, rebuild the frontend after deploying this code.
 
 ## Deploy to a VPS Kubernetes cluster
 
@@ -54,7 +56,7 @@ The Supabase values are embedded into the browser bundle at **image build time**
 
 If you want the `/admin` project editor:
 
-1. Run [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL editor.
+1. For a new Supabase project, run [`supabase/schema.sql`](./supabase/schema.sql) and then [`supabase/project-gallery.sql`](./supabase/project-gallery.sql). If the portfolio schema is already installed, run only the gallery migration in the Supabase SQL editor.
 2. Disable public sign-ups and create/invite your editor account. Give the account trusted app metadata `{"role":"admin"}`.
 3. In Supabase Authentication URL settings, set the Site URL to `https://portfolio.example.com` and add `https://portfolio.example.com/**` to the redirect URL allow list.
 4. Note the project URL and anon/publishable key. Do not copy the service-role key.
