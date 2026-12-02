@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+dist
+Karanja JamesThanjucvpdf.pdf
+README.md
+BLOG_UPDATE_GUIDE.md
