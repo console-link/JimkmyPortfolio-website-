@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Projects | James</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <style>
+        :root {
+            --hue-color: 0;
+            --first-color: #c5f36b;
+            --first-color-second: #111810;
+            --first-color-alt: #91c33b;
+            --first-color-lighter: #30382c;
+            --title-color: #ecece7;
+            --text-color: #9da3ad;
+            --text-color-light: #b7bdc5;
+            --input-color: #11151c;
+            --body-color: #090b10;
+            --container-color: #11151c;
+            --scroll-bar-color: #171c24;
+            --scroll-thumb-color: #59614c;
+            --body-font: 'Manrope', sans-serif;
+            --header-height: 3rem;
+            --z-tooltip: 10;
+            --z-fixed: 100;
+            --z-modal: 1000;
+            --big-font-size: 2.25rem;
+            --h1-font-size: 1.65rem;
+            --h2-font-size: 1.4rem;
+            --h3-font-size: 1.25rem;
+            --normal-font-size: 1.05rem;
+            --small-font-size: .9rem;
+            --smaller-font-size: .83rem;
+            --font-medium: 600;
+            --font-semi-bold: 750;
+        }
+
+        @media screen and (min-width: 968px) {
+            :root {
+                --big-font-size: 3.25rem;
+                --h1-font-size: 2.5rem;
+                --h2-font-size: 1.65rem;
+                --h3-font-size: 1.4rem;
+                --normal-font-size: 1.1rem;
+                --small-font-size: .95rem;
+                --smaller-font-size: .875rem;
+            }
+        }
+
+        /* Tablet responsiveness */
+        @media screen and (max-width: 768px) {
+            .main {
+                padding: 1rem;
+            }
+            .portfolio__container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            .modal-content {
+                margin: 5% auto;
+                padding: 1.5rem;
+                max-width: 95%;
+            }
+            .modal-images {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        /* Phone responsiveness */
+        @media screen and (max-width: 480px) {
+            :root {
+                --big-font-size: 1.5rem;
+                --h1-font-size: 1.25rem;
+                --h2-font-size: 1rem;
+                --h3-font-size: 0.875rem;
+                --normal-font-size: 0.875rem;
+                --small-font-size: 0.75rem;
+                --smaller-font-size: 0.688rem;
+            }
+            .main {
+                padding: 0.5rem;
+            }
+            .section__title {
+                margin-bottom: 0.25rem;
+            }
+            .section__subtitle {
+                margin-bottom: 0.5rem;
+            }
+            .section__description {
+                margin-bottom: 1rem;
+            }
+            #myBtnContainer {
+                margin-bottom: 2rem;
+                gap: 0.5rem;
+            }
+            .btn {
+                padding: 8px 12px;
+                font-size: var(--small-font-size);
+            }
+            .portfolio__container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .content {
+                padding: 1rem;
+            }
+            .content img {
+                height: 150px;
+            }
+            .modal-content {
+                margin: 2% auto;
+                padding: 1rem;
+                width: 95%;
+                max-width: none;
+            }
+            .modal-title {
+                font-size: var(--h2-font-size);
+            }
+            .modal-meta {
+                font-size: var(--smaller-font-size);
+            }
+            .modal-images {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.5rem;
+            }
+            .modal-content-text h3 {
+                font-size: var(--h3-font-size);
+            }
+            .modal-content-text p, .modal-content-text li {
+                font-size: var(--small-font-size);
+            }
+        }
+
+        /* Extra small screens */
+        @media screen and (max-width: 350px) {
+            .main {
+                padding: 0.25rem;
+            }
+            .portfolio__container {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .content {
+                padding: 0.75rem;
+            }
+            .content img {
+                height: 120px;
+            }
+            .section__title {
+                font-size: var(--h2-font-size);
+                margin-bottom: 0.25rem;
+            }
+            .section__subtitle {
+                margin-bottom: 0.25rem;
+            }
+            .section__description {
+                margin-bottom: 0.5rem;
+            }
+            #myBtnContainer {
+                margin-bottom: 1rem;
+                gap: 0.25rem;
+            }
+            .btn {
+                padding: 6px 10px;
+                font-size: var(--smaller-font-size);
+            }
+        }
+
+
+        /* PORTFOLIO LAYOUT */
+        .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .section__title { text-align: center; margin-bottom: 0.5rem; }
+        .section__subtitle { display: block; text-align: center; margin-bottom: 1rem; color: var(--first-color); }
+        .section__description { text-align: center; max-width: 800px; margin: 0 auto 2rem; }
+
+        #myBtnContainer { text-align: center; margin-bottom: 3rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn { border: 2px solid var(--first-color-lighter); padding: 12px 16px; background-color: var(--container-color); cursor: pointer; border-radius: 2rem; transition: 0.3s; font-family: var(--body-font); }
+        .btn.active, .btn:hover { background-color: var(--first-color); color: white; border-color: var(--first-color); }
+
+        .portfolio__container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .column { display: block; } /* Script handles display */
+        .show { display: block !important; }
+
+        .content {
+            background-color: var(--container-color);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .content:hover { transform: translateY(-5px); border-color: var(--first-color-lighter); }
+        .content img { width: 100%; height: 200px; object-fit: cover; border-radius: 0.75rem; margin-bottom: 1rem; }
+        .project-illustration { display: grid; width: 100%; height: 200px; place-items: center; margin-bottom: 1rem; border: 1px solid var(--first-color-lighter); border-radius: 0.75rem; background: linear-gradient(135deg, rgba(197, 243, 107, .14), transparent 70%), var(--body-color); color: var(--first-color); font-size: 3rem; }
+        .content h4 { margin-bottom: 0.75rem; }
+        .content p { flex-grow: 1; line-height: 1.6; }
+
+        /* MODALS */
+        .modal { display: none; position: fixed; z-index: var(--z-modal); left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); overflow-y: auto; backdrop-filter: blur(5px); }
+        .modal-content { background-color: var(--body-color); margin: 2% auto; padding: 2.5rem; border-radius: 1rem; width: 90%; max-width: 900px; position: relative; border: 1px solid var(--first-color-lighter); animation: modalSlideIn 0.4s ease; }
+        @keyframes modalSlideIn { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-close { position: absolute; right: 1.5rem; top: 1.5rem; font-size: 2rem; cursor: pointer; color: var(--text-color-light); }
+        .modal-title { font-size: var(--h1-font-size); margin-bottom: 0.5rem; }
+        .modal-meta { color: var(--first-color); background-color: var(--first-color-lighter); padding: 0.4rem 1rem; border-radius: 2rem; font-size: var(--small-font-size); display: inline-block; margin-bottom: 1.5rem; }
+        .modal-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .modal-image { width: 100%; height: 180px; object-fit: cover; border-radius: 0.5rem; cursor: pointer; }
+        .modal-content-text h3 { margin: 1.5rem 0 0.75rem; font-size: var(--h3-font-size); color: var(--first-color); position: relative; }
+        .modal-content-text h3::after { content: ''; display: block; width: 50px; height: 3px; background: var(--first-color); margin-top: 5px; border-radius: 2px; }
+        .modal-content-text p, .modal-content-text li { line-height: 1.6; margin-bottom: 0.8rem; }
+        .modal-content-text ul { padding-left: 1.2rem; list-style: disc; }
+
+        .footer__bg { background-color: var(--first-color-second); padding: 3rem 0; color: white; text-align: center; margin-top: 4rem; }
+        .scrollup { position: fixed; right: 1rem; bottom: -20%; background-color: var(--first-color); padding: 0.5rem; border-radius: 0.4rem; transition: 0.4s; z-index: var(--z-tooltip); }
+        .show-scroll { bottom: 5rem; }
+        .scrollup__icon { color: #090b10; font-size: 1.5rem; }
+
+        body {
+            background:
+                radial-gradient(ellipse at 86% 6%, rgba(80, 104, 49, .12), transparent 34rem),
+                var(--body-color);
+            color: var(--text-color);
+            font-family: var(--body-font);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            bottom: auto;
+            left: auto;
+            z-index: var(--z-fixed);
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            transform: none;
+            border-bottom: 1px solid rgba(255, 255, 255, .055);
+            background: rgba(9, 11, 16, .88);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav {
+            display: flex;
+            width: min(1160px, calc(100% - 3rem));
+            max-width: 1160px;
+            min-height: 76px;
+            height: auto;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin: 0 auto;
+            padding: .8rem 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+
+        .nav_logo {
+            color: var(--title-color);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -.07em;
+        }
+
+        .nav_menu,
+        .nav_list {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav_list {
+            gap: clamp(.85rem, 2vw, 1.75rem);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav_link {
+            padding: .5rem 0;
+            color: var(--text-color);
+            font-size: .73rem;
+            font-weight: 600;
+            transition: color .18s ease;
+        }
+
+        .nav_link:hover {
+            color: var(--first-color);
+        }
+
+        .nav_icon,
+        .nav_close,
+        .nav_toggle,
+        .nav_btns {
+            display: none;
+        }
+
+        .main {
+            width: min(1160px, calc(100% - 3rem));
+            max-width: none;
+            margin: 0 auto;
+            padding: 5rem 0 8rem;
+        }
+
+        .portfolio {
+            padding-top: 1rem;
+        }
+
+        .section__title {
+            margin: 0;
+            color: var(--title-color);
+            font-size: clamp(2.4rem, 6vw, 4.7rem);
+            font-weight: 600;
+            letter-spacing: -.075em;
+            line-height: 1.05;
+            text-align: left;
+        }
+
+        .section__subtitle {
+            margin: .9rem 0 1rem;
+            color: var(--first-color);
+            font-family: 'DM Mono', monospace;
+            font-size: .65rem;
+            letter-spacing: .12em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .section__description {
+            max-width: 640px;
+            margin: 0 0 2.5rem;
+            color: var(--text-color);
+            font-size: .85rem;
+            line-height: 1.85;
+            text-align: left;
+        }
+
+        #myBtnContainer {
+            justify-content: flex-start;
+            gap: .55rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: .62rem .9rem;
+            border: 1px solid var(--first-color-lighter);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--text-color);
+            font-size: .67rem;
+            font-weight: 600;
+        }
+
+        .btn.active,
+        .btn:hover {
+            border-color: var(--first-color);
+            background: rgba(197, 243, 107, .08);
+            color: var(--first-color);
+        }
+
+        .portfolio__container {
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+            gap: 1rem;
+        }
+
+        .content {
+            min-height: 100%;
+            padding: 1rem;
+            border: 1px solid var(--first-color-lighter);
+            border-radius: 2px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .028), transparent 70%);
+            box-shadow: none;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+        }
+
+        .content:hover {
+            transform: translateY(-3px);
+            border-color: rgba(197, 243, 107, .45);
+            background-color: var(--container-color);
+        }
+
+        .content img,
+        .project-illustration {
+            height: 190px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--first-color-lighter);
+            border-radius: 2px;
+            background-color: #161b21;
+        }
+
+        .content img {
+            opacity: .8;
+            transition: opacity .2s ease;
+        }
+
+        .content:hover img {
+            opacity: 1;
+        }
+
+        .project-illustration {
+            color: var(--first-color);
+        }
+
+        .content h4 {
+            margin: 0 0 .6rem;
+            color: var(--title-color);
+            font-size: .94rem;
+            letter-spacing: -.025em;
+        }
+
+        .content p {
+            margin: 0;
+            color: var(--text-color);
+            font-size: .7rem;
+            line-height: 1.75;
+        }
+
+        .modal {
+            z-index: 1000;
+            padding: 1.5rem;
+            background: rgba(2, 4, 7, .82);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            width: min(760px, 100%);
+            max-width: 760px;
+            max-height: 88vh;
+            overflow-y: auto;
+            margin: 3vh auto;
+            padding: clamp(1.35rem, 4vw, 2.5rem);
+            border: 1px solid var(--first-color-lighter);
+            border-radius: 2px;
+            background: #11151c;
+            color: var(--text-color);
+        }
+
+        .modal-title {
+            max-width: calc(100% - 2.5rem);
+            color: var(--title-color);
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 600;
+            letter-spacing: -.06em;
+            line-height: 1.15;
+        }
+
+        .modal-close {
+            top: 1rem;
+            right: 1rem;
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border: 1px solid var(--first-color-lighter);
+            color: var(--text-color-light);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--first-color);
+        }
+
+        .modal-meta {
+            border: 1px solid rgba(197, 243, 107, .24);
+            border-radius: 2px;
+            background: rgba(197, 243, 107, .07);
+            color: var(--first-color);
+            font-family: 'DM Mono', monospace;
+            font-size: .61rem;
+            line-height: 1.7;
+        }
+
+        .modal-image {
+            border: 1px solid var(--first-color-lighter);
+            border-radius: 2px;
+        }
+
+        .modal-content-text h3 {
+            color: var(--first-color);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-content-text h3::after {
+            background: var(--first-color);
+        }
+
+        .modal-content-text p,
+        .modal-content-text li {
+            color: var(--text-color);
+            font-size: .78rem;
+            line-height: 1.8;
+        }
+
+        .modal-content-text li::marker {
+            color: var(--first-color);
+        }
+
+        .footer__bg {
+            border-top: 1px solid var(--first-color-lighter);
+            background: transparent;
+            color: var(--text-color);
+        }
+
+        .scrollup {
+            right: 1.5rem;
+            bottom: -20%;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid var(--first-color);
+            border-radius: 2px;
+            background: var(--first-color);
+        }
+
+        @media screen and (max-width: 700px) {
+            .nav {
+                width: calc(100% - 2rem);
+                min-height: 66px;
+            }
+
+            .nav_list {
+                gap: .85rem;
+            }
+
+            .nav_link {
+                font-size: .64rem;
+            }
+
+            .main {
+                width: calc(100% - 2rem);
+                padding: 3.5rem 0 6rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .nav {
+                width: calc(100% - 1.4rem);
+                gap: .6rem;
+            }
+
+            .nav_logo {
+                font-size: 1.05rem;
+            }
+
+            .nav_list {
+                gap: .58rem;
+            }
+
+            .nav_link {
+                font-size: .59rem;
+            }
+
+            .section__description {
+                font-size: .78rem;
+            }
+
+            .portfolio__container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: .65rem;
+            }
+
+            .modal-content {
+                max-height: 92vh;
+                margin: 2vh auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav_logo">James</a>
+            <div class="nav_menu" id="nav_menu">
+                <ul class="nav_list grid">
+                    <li class="nav_item"><a href="index.html" class="nav_link"><i class="uil uil-estate nav_icon"></i>Home</a></li>
+                    <li class="nav_item"><a href="index.html#about" class="nav_link"><i class="uil uil-user-circle nav_icon"></i>About</a></li>
+                </ul>
+                <i class="uil uil-multiply nav_close" id="nav_close"></i>
+            </div>
+            <div class="nav_btns">
+                <div class="nav_toggle" id="nav_toggle"><i class="uil uil-apps"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="portfolio">
+            <h2 class="section__title">My Projects</h2>
+            <span class="section__subtitle">Explore my portfolio</span>
+            <p class="section__description">Explore cloud platforms, automation, and software projects. Open any project for implementation details, architecture, and technologies used.</p>
+
+            <div id="myBtnContainer">
+                <button class="btn active" onclick="filterSelection('all')">All</button>
+                <button class="btn" onclick="filterSelection('softwares')">Software</button>
+                <button class="btn" onclick="filterSelection('it-solutions')">IT Solutions</button>
+            </div>
+
+            <div class="portfolio__container">
+                <div class="column it-solutions">
+                    <div class="content" onclick="openModal('modal12')">
+                        <div class="project-illustration"><i class="uil uil-server-network"></i></div>
+                        <h4>Multiportal Cluster Project</h4>
+                        <p>Centralized OpenShift cluster visibility with deployment health, pod status, fault-tolerant collection, and access controls.</p>
+                    </div>
+                </div>
+
+                <div class="column softwares">
+                    <div class="content" onclick="openModal('modal8')">
+                        <img src="images/Ticketing system.PNG" alt="Ticketing">
+                        <h4>School IT Ticketing System</h4>
+                        <p>Web-based helpdesk application built with Flask for managing IT support requests in schools — built for fast, SLA-driven issue resolution.</p>
+                    </div>
+                </div>
+
+                <div class="column softwares">
+                    <div class="content" onclick="openModal('modal4')">
+                        <img src="images/cctv-a-s.PNG" alt="CCTV AI">
+                        <h4>CCTV AI System</h4>
+                        <p>A cutting-edge, AI-powered security monitoring system that transforms traditional CCTV surveillance into an intelligent solution.</p>
+                    </div>
+                </div>
+
+                <div class="column softwares">
+                    <div class="content" onclick="openModal('modal3')">
+                        <img src="images/agriexpert1.png" alt="Agriexpert">
+                        <h4>Agriexpert System</h4>
+                        <p>A rule-based expert system providing agricultural guidance to smallholder farmers in Kenya.</p>
+                    </div>
+                </div>
+
+                <div class="column it-solutions">
+                    <div class="content" onclick="openModal('modal6')">
+                        <img src="images/sre-stackimage.PNG" alt="Monitoring">
+                        <h4>Ubuntu Home-Lab Monitoring</h4>
+                        <p>Lightweight solution for Ubuntu Server 24.04 using Prometheus, Node Exporter, and Grafana.</p>
+                    </div>
+                </div>
+
+                <div class="column it-solutions">
+                    <div class="content" onclick="openModal('modal5')">
+                        <img src="images/sre flowchart.PNG" alt="Orchestrator">
+                        <h4>Homelab Orchestrator</h4>
+                        <p>Automated SRE monitoring stack featuring Prometheus, Grafana, and Elasticsearch via Ansible.</p>
+                    </div>
+                </div>
+
+                <div class="column softwares">
+    <div class="content" onclick="openModal('modal7')">
+        <img src="images/Agriconnect.png" alt="Agriconnect.png">
+        <h4>Agriconnect</h4>
+        <p>A digital ecosystem built with javascript to bridge the gap between farmers and markets through real-time data.</p>
+    </div>
+</div>
+
+<div class="column softwares">
+    <div class="content" onclick="openModal('modal10')">
+        <div class="project-illustration"><i class="uil uil-map-marker"></i></div>
+        <h4>Missing Person Locator</h4>
+        <p>A community-driven portal utilizing Flask and geolocation to help track and report missing persons efficiently.</p>
+    </div>
+</div>
+
+<div class="column softwares">
+    <div class="content" onclick="openModal('modal9')">
+        <img src="images/ubuntudev1.PNG" alt="Ubuntu Dev Manager">
+        <h4>Ubuntu Dev Manager</h4>
+        <p>A specialized utility for managing Linux development environments, optimizing workflows for Ubuntu-based workstations.</p>
+    </div>
+</div>
+
+                <div class="column it-solutions">
+                    <div class="content" onclick="openModal('modal11')">
+                        <img src="images/archidetect.jpg" alt="Archidetect">
+                        <h4>Archidetect</h4>
+                        <p>AI-powered CLI tool for diagnosing Arch Linux errors using local LLMs via Ollama.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--==================== SCROLL TOP ====================-->
+    <a href="#" class="scrollup" id="scroll-up">
+        <i class="uil uil-angle-double-up scrollup__icon"></i>
+    </a>
+
+    <!-- Modal 12: Multiportal Cluster Project -->
+    <div id="modal12" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal12')">&times;</span>
+            <h2 class="modal-title">Multiportal Cluster Project</h2>
+            <div class="modal-meta">Safaricom PLC • Platform Engineering • Kubernetes, OpenShift, Docker, Jenkins</div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>Designed and built a centralized platform giving teams a single view of application deployments across multiple OpenShift clusters. The portal surfaces cluster inventory, deployment health, replica availability, pod status, and direct OpenShift console links.</p>
+
+                <h3>Platform Delivery</h3>
+                <ul>
+                    <li>Containerized the application with Docker and Nginx.</li>
+                    <li>Automated builds and releases through a Jenkins CI/CD pipeline.</li>
+                    <li>Deployed to OpenShift with Deployments, Services, Routes, health probes, resource limits, and a private registry.</li>
+                </ul>
+
+                <h3>Resilience &amp; Security</h3>
+                <ul>
+                    <li>Built fault-tolerant multi-cluster data collection that degrades gracefully when a cluster is unreachable.</li>
+                    <li>Added per-cluster health visibility and on-demand refresh controls.</li>
+                    <li>Secured the platform with OpenShift OAuth and backend API authorization.</li>
+                    <li>Enforced namespace-level access controls and access reviews so users only see permitted workloads.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: CCTV AI System -->
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal4')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/cctv-analysis-system" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">CCTV AI System</a></h2>
+            <div class="modal-meta">2024 • Software Development • Python, Computer Vision, AI</div>
+            
+            <div class="modal-images">
+                <img src="images/cctv-a-s.PNG" alt="CCTV AI System Interface" class="modal-image" onclick="viewFullImage('images/cctv-a-s.PNG')">
+                <img src="images/cctv2.PNG" alt="Face Detection Feature" class="modal-image" onclick="viewFullImage('images/cctv2.PNG')">
+                <img src="images/cctv3.jpg" alt="Mobile Alert System" class="modal-image" onclick="viewFullImage('images/cctv3.jpg')">
+
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>The CCTV AI System is a cutting-edge, AI-powered security monitoring solution that transforms traditional CCTV surveillance into an intelligent, automated security system. Built with Python and modern computer vision technologies, this system provides real-time face detection, personnel recognition, and instant mobile alerts for comprehensive security management.</p>
+                
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Real-time Face Detection:</strong> Advanced computer vision algorithms for accurate face recognition</li>
+                    <li><strong>Personnel Recognition:</strong> Identify authorized and unauthorized personnel automatically</li>
+                    <li><strong>Instant Mobile Alerts:</strong> Real-time notifications sent to security personnel</li>
+                    <li><strong>Motion Detection:</strong> Intelligent motion sensing with false alarm reduction</li>
+                    <li><strong>Multi-Camera Support:</strong> Monitor multiple camera feeds simultaneously</li>
+                    <li><strong>Database Integration:</strong> Store and manage personnel records and security logs</li>
+                </ul>
+                
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>Python:</strong> Core programming language for system development</li>
+                    <li><strong>OpenCV:</strong> Computer vision library for image processing and face detection</li>
+                    <li><strong>TensorFlow/PyTorch:</strong> Machine learning frameworks for AI model training</li>
+                    <li><strong>Flask/Django:</strong> Web framework for system interface and API</li>
+                    <li><strong>SMS/Email APIs:</strong> Integration for instant alert notifications</li>
+                </ul>
+                
+                <h3>Security Applications</h3>
+                <ul>
+                    <li>Corporate office building security monitoring</li>
+                    <li>Residential compound access control</li>
+                    <li>Retail store theft prevention and monitoring</li>
+                    <li>Industrial facility perimeter security</li>
+                    <li>Educational institution safety management</li>
+                </ul>
+                
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>24/7 automated surveillance with minimal human intervention</li>
+                    <li>High accuracy face recognition with low false positive rates</li>
+                    <li>Scalable architecture supporting multiple locations</li>
+                    <li>User-friendly web interface for security management</li>
+                    <li>Comprehensive logging and reporting features</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal 1: Agriexpert -->
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal3')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/agriexpert-kenya" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Agriexpert System</a></h2>
+            <div class="modal-meta">2023 • Software Development • Expert System, Agricultural Technology</div>
+
+            <div class="modal-images">
+                <img src="images/agriexpert1.png" alt="Expert System Interface" class="modal-image" onclick="viewFullImage('images/agriexpert1.png')">
+                <img src="images/agriexpert 2.png" alt="Expert System Features" class="modal-image" onclick="viewFullImage('images/agriexpert 2.png')">
+                <img src="images/agriexpert3.png" alt="Expert System Dashboard" class="modal-image" onclick="viewFullImage('images/agriexpert3.png')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>Agriexpert is a rule-based expert system developed as part of a BscIT coursework group project. The system is designed to deliver sustainable and personalized agricultural guidance to smallholder farmers in Kenya, helping them make informed decisions about their farming practices.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li>Rule-based decision making for agricultural recommendations</li>
+                    <li>Crop selection guidance based on soil conditions and climate</li>
+                    <li>Pest and disease identification and treatment recommendations</li>
+                    <li>Fertilizer and irrigation scheduling assistance</li>
+                    <li>Seasonal planning and crop rotation advice</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li>Expert system development framework</li>
+                    <li>Knowledge base management system</li>
+                    <li>User interface for farmer interactions</li>
+                    <li>Database for storing agricultural knowledge and user data</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Homelab Orchestrator -->
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal5')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/homelab-orchestrator" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Homelab Orchestrator</a></h2>
+            <div class="modal-meta">2024 • IT Infrastructure • Ansible, Docker, Prometheus, Grafana, Elasticsearch</div>
+
+            <div class="modal-images">
+                <img src="images/sre-stackimage.PNG" alt="Homelab Infrastructure" class="modal-image" onclick="viewFullImage('images/sre-stackimage.PNG')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>The Homelab Orchestrator is an automated SRE (Site Reliability Engineering) monitoring stack designed for homelab environments. It features a comprehensive monitoring solution with Prometheus, Grafana, and Elasticsearch, all deployed and managed via Ansible and Docker for seamless infrastructure automation.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Automated Deployment:</strong> Infrastructure as Code using Ansible playbooks</li>
+                    <li><strong>Monitoring Stack:</strong> Prometheus for metrics collection, Grafana for visualization</li>
+                    <li><strong>Service Discovery:</strong> Automatic detection and monitoring of services</li>
+                    <li><strong>Reverse Proxy:</strong> Nginx Proxy Manager for secure external access</li>
+                    <li><strong>Network Services:</strong> Pi-hole for ad-blocking and DNS management</li>
+                    <li><strong>Container Management:</strong> Portainer for Docker container orchestration</li>
+                    <li><strong>Uptime Monitoring:</strong> Blackbox exporter for external service probing</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>Ansible:</strong> Configuration management and automation</li>
+                    <li><strong>Docker:</strong> Containerization platform</li>
+                    <li><strong>Prometheus:</strong> Metrics collection and alerting</li>
+                    <li><strong>Grafana:</strong> Data visualization and dashboards</li>
+                    <li><strong>Elasticsearch:</strong> Log aggregation and analysis</li>
+                    <li><strong>Nginx Proxy Manager:</strong> Reverse proxy and SSL management</li>
+                    <li><strong>Node Exporter:</strong> System metrics exporter</li>
+                </ul>
+
+                <h3>System Architecture</h3>
+                <ul>
+                    <li>Ingress layer with Nginx Proxy Manager for traffic control</li>
+                    <li>Observability layer with Prometheus, Grafana, and exporters</li>
+                    <li>Services layer including Pi-hole, Homepage, and Portainer</li>
+                    <li>Data persistence with Docker volumes</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Homelab infrastructure monitoring and management</li>
+                    <li>Automated deployment of self-hosted services</li>
+                    <li>Network-wide ad-blocking and DNS filtering</li>
+                    <li>Container orchestration and management</li>
+                    <li>Comprehensive logging and metrics analysis</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>One-command deployment via Ansible</li>
+                    <li>Real-time monitoring dashboards</li>
+                    <li>Automated alerting and notifications</li>
+                    <li>Scalable architecture for homelab growth</li>
+                    <li>Secure external access with SSL termination</li>
+                    <li>Centralized logging with Elasticsearch</li>
+                </ul>
+
+                <h3>GitHub Repository</h3>
+                <p>Explore the complete source code, documentation, and deployment instructions: <a href="https://github.com/Jim-Karanja/homelab-orchestrator" target="_blank" style="color: var(--first-color);">https://github.com/Jim-Karanja/homelab-orchestrator</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Ubuntu Home-Lab Monitoring Stack -->
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal6')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/Ubuntu-Home-Lab-Monitoring-Stack" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Ubuntu Home-Lab Monitoring Stack</a></h2>
+            <div class="modal-meta">2024 • IT Infrastructure • Docker, Prometheus, Grafana, Python</div>
+
+            <div class="modal-images">
+                <img src="https://github.com/user-attachments/assets/a811f8fb-2a78-439e-81f8-0190f7ed22fb" alt="Grafana Dashboard" class="modal-image" onclick="viewFullImage('https://github.com/user-attachments/assets/a811f8fb-2a78-439e-81f8-0190f7ed22fb')">
+                <img src="https://github.com/user-attachments/assets/67033a8f-87f2-4273-b63f-18f356a14270" alt="System Metrics" class="modal-image" onclick="viewFullImage('https://github.com/user-attachments/assets/67033a8f-87f2-4273-b63f-18f356a14270')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>The Ubuntu Home-Lab Monitoring Stack is a lightweight, containerized monitoring solution designed for Ubuntu Server 24.04. This project provides comprehensive system monitoring using Prometheus to collect metrics via Node Exporter and visualizes them through interactive Grafana dashboards.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Real-time Monitoring:</strong> Track CPU, Memory, and Disk usage with 15s refresh rates</li>
+                    <li><strong>Network Analysis:</strong> Monitor inbound and outbound traffic spikes</li>
+                    <li><strong>Auto-Start:</strong> Configured with Docker restart policies to launch on system boot</li>
+                    <li><strong>Remote Access:</strong> Securely accessible via Cloudflare Tunnels without opening router ports</li>
+                    <li><strong>Infrastructure as Code:</strong> Entire monitoring stack deployed via Docker Compose</li>
+                    <li><strong>Automated Diagnostics:</strong> Python-based health check script for CLI status reports</li>
+                    <li><strong>Real-time Alerts:</strong> Grafana configured with Discord Webhooks for instant alerts</li>
+                    <li><strong>Daily Reports:</strong> Cron job executes health checks daily at 08:00 via Discord</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>Ubuntu Server 24.04:</strong> Base operating system (Noble Numbat)</li>
+                    <li><strong>Docker & Docker Compose:</strong> Containerization and orchestration</li>
+                    <li><strong>Prometheus:</strong> Metrics collection and time-series database</li>
+                    <li><strong>Node Exporter:</strong> System metrics exporter</li>
+                    <li><strong>Grafana:</strong> Data visualization and dashboarding</li>
+                    <li><strong>Python:</strong> Health check scripting and automation</li>
+                    <li><strong>Cloudflare Tunnels:</strong> Secure remote access solution</li>
+                </ul>
+
+                <h3>System Architecture</h3>
+                <ul>
+                    <li>Containerized deployment with Docker Compose</li>
+                    <li>Prometheus scraping Node Exporter metrics</li>
+                    <li>Grafana querying Prometheus for visualizations</li>
+                    <li>Automated health checks via Python scripts</li>
+                    <li>Discord integration for notifications and reports</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Homelab server monitoring and performance tracking</li>
+                    <li>Network traffic analysis and anomaly detection</li>
+                    <li>Automated system health reporting</li>
+                    <li>Remote infrastructure management</li>
+                    <li>Containerized service orchestration</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>15-second metric refresh rates for real-time monitoring</li>
+                    <li>Automated startup and recovery with Docker policies</li>
+                    <li>Secure remote access without port forwarding</li>
+                    <li>Webhook-based alerting for critical events</li>
+                    <li>Scheduled daily health summaries</li>
+                    <li>CLI-based diagnostic tools</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Agriconnect -->
+    <div id="modal7" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal7')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/Agriconnect" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Agriconnect</a></h2>
+            <div class="modal-meta">2025 • Software Development • JavaScript, Web Application</div>
+
+            <div class="modal-images">
+                <img src="images/Agriconnect2.png" alt="Agriconnect Interface" class="modal-image" onclick="viewFullImage('images/Agriconnect2.png')">
+                <img src="images/Agricoonect3.png" alt="Agriconnect Features" class="modal-image" onclick="viewFullImage('images/Agricoonect3.png')">
+                <img src="images/Agriconnect5.png" alt="Agriconnect Features" class="modal-image" onclick="viewFullImage('images/Agriconnect5.png')">
+                <img src="images/Agriconnect6.png" alt="Agriconnect Features" class="modal-image" onclick="viewFullImage('images/Agriconnect6.png')">
+                <img src="images/Agriconnect9.png" alt="Agriconnect Features" class="modal-image" onclick="viewFullImage('images/Agriconnect9.png')">
+                <img src="images/Agriconnect8.png" alt="Agriconnect AI" class="modal-image" onclick="viewFullImage('images/Agriconnect8.png')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>Agriconnect is a web application designed to provide agricultural connectivity and services. Built with modern JavaScript technologies, this platform offers comprehensive solutions for agricultural stakeholders, including farmers, suppliers, and agricultural businesses.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Farmer Connectivity:</strong> Platform for farmers to connect with suppliers and markets</li>
+                    <li><strong>Market Information:</strong> Real-time agricultural market data and pricing</li>
+                    <li><strong>Supply Chain Management:</strong> Tools for managing agricultural supply chains</li>
+                    <li><strong>Resource Sharing:</strong> Community features for knowledge and resource sharing</li>
+                    <li><strong>Mobile Responsive:</strong> Accessible on all devices for field use</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>JavaScript:</strong> Core programming language</li>
+                    <li><strong>React/Vue.js:</strong> Frontend framework for user interface</li>
+                    <li><strong>Node.js:</strong> Backend runtime environment</li>
+                    <li><strong>Express.js:</strong> Web application framework</li>
+                    <li><strong>MongoDB/PostgreSQL:</strong> Database for data storage</li>
+                    <li><strong>Vercel:</strong> Deployment and hosting platform</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Agricultural marketplace and trading platform</li>
+                    <li>Farm management and planning tools</li>
+                    <li>Agricultural information and advisory services</li>
+                    <li>Supply chain optimization for agricultural products</li>
+                    <li>Community building for agricultural stakeholders</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>User-friendly web interface for easy navigation</li>
+                    <li>Real-time data updates and notifications</li>
+                    <li>Secure user authentication and data protection</li>
+                    <li>Scalable architecture for growing user base</li>
+                    <li>Integration with external agricultural APIs</li>
+                    <li>Comprehensive reporting and analytics features</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: School IT Ticketing System -->
+    <div id="modal8" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal8')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/school-it-ticketing" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">School IT Ticketing System</a></h2>
+            <div class="modal-meta">2025 • Software Development • Python, Flask, Web Application</div>
+
+            <div class="modal-images">
+                <img src="images/Ticketing system.PNG" alt="Ticketing System Interface" class="modal-image" onclick="viewFullImage('images/Ticketing system.PNG')">
+            
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>The School IT Ticketing System is a web-based helpdesk application built with Flask for managing IT support requests in educational institutions. It provides a streamlined workflow for students, teachers, and staff to submit IT issues and for IT personnel to efficiently manage and resolve tickets.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Public Ticket Submission:</strong> User-friendly form for reporting IT issues</li>
+                    <li><strong>Email Notifications:</strong> Automated notifications for ticket updates</li>
+                    <li><strong>IT Staff Dashboard:</strong> Secure interface for ticket management</li>
+                    <li><strong>Ticket Status Tracking:</strong> Complete workflow from submission to resolution</li>
+                    <li><strong>Remote Desktop Support:</strong> Integration with AnyDesk for remote assistance</li>
+                    <li><strong>Ticket History:</strong> Timestamped notes and status updates</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>Python:</strong> Core programming language</li>
+                    <li><strong>Flask:</strong> Web framework for application development</li>
+                    <li><strong>SQLAlchemy:</strong> Database ORM for data management</li>
+                    <li><strong>SQLite:</strong> Database engine (upgradeable to PostgreSQL/MySQL)</li>
+                    <li><strong>Flask-Mail:</strong> Email functionality via SMTP</li>
+                    <li><strong>HTML/CSS/JavaScript:</strong> Frontend technologies</li>
+                    <li><strong>AnyDesk:</strong> Remote desktop support integration</li>
+                </ul>
+
+                <h3>System Architecture</h3>
+                <ul>
+                    <li>Flask-based web application with MVC structure</li>
+                    <li>SQLite database with SQLAlchemy ORM</li>
+                    <li>Email notification system with Flask-Mail</li>
+                    <li>Secure IT dashboard with authentication</li>
+                    <li>Responsive frontend with clean UI design</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Educational institution IT support management</li>
+                    <li>Helpdesk operations for schools and universities</li>
+                    <li>IT service management and ticketing workflows</li>
+                    <li>Remote technical support coordination</li>
+                    <li>IT incident tracking and resolution</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>Multi-user role-based access control</li>
+                    <li>Automated email notifications and updates</li>
+                    <li>Ticket filtering, sorting, and search functionality</li>
+                    <li>Remote desktop assistance workflow</li>
+                    <li>Comprehensive ticket history and audit trail</li>
+                    <li>Scalable database architecture</li>
+                    <li>Production-ready deployment options</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 9: Ubuntu Dev Manager -->
+    <div id="modal9" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal9')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/ubuntu-dev-manager" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Ubuntu Dev Manager</a></h2>
+            <div class="modal-meta">2025 • IT Infrastructure • Python, Qt, Multipass, LXD</div>
+
+            <div class="modal-images">
+                <img src="images/ubuntudev1.PNG" alt="Dev Manager Interface" class="modal-image" onclick="viewFullImage('images/ubuntudev1.PNG')">
+                <img src="images/ubuntu dev2.PNG" alt="Environment Templates" class="modal-image" onclick="viewFullImage('images/ubuntu dev2.PNG')">
+                <img src="images/ubuntudev2.PNG" alt="Resource Management" class="modal-image" onclick="viewFullImage('images/ubuntudev2.PNG')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>The Ubuntu Development Environment Manager is a comprehensive GUI tool designed to simplify the creation and management of isolated development environments on Ubuntu Desktop. It leverages Canonical's virtualization technologies (Multipass and LXD) to provide developers with pre-configured, reproducible development environments for various programming languages and frameworks.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Multiple Backend Support:</strong> Works with both Multipass (VMs) and LXD (containers)</li>
+                    <li><strong>Environment Templates:</strong> Pre-configured templates for Node.js, Python, Go, Rust, Java, Docker, and more</li>
+                    <li><strong>Directory Mounting:</strong> Seamless mounting of host directories into guest environments</li>
+                    <li><strong>Resource Management:</strong> Configurable CPU, memory, and disk resources</li>
+                    <li><strong>GUI Interface:</strong> User-friendly Qt-based interface for easy management</li>
+                    <li><strong>Environment Lifecycle:</strong> Complete create, start, stop, and delete operations</li>
+                    <li><strong>Shell Access:</strong> Direct terminal access to running environments</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>Python:</strong> Core programming language</li>
+                    <li><strong>PyQt5:</strong> GUI framework for the desktop interface</li>
+                    <li><strong>Multipass:</strong> Ubuntu VM management tool</li>
+                    <li><strong>LXD:</strong> System container and VM manager</li>
+                    <li><strong>Ubuntu:</strong> Base operating system (20.04+)</li>
+                    <li><strong>Qt:</strong> Cross-platform GUI toolkit</li>
+                </ul>
+
+                <h3>System Architecture</h3>
+                <ul>
+                    <li>Qt-based GUI application with modular design</li>
+                    <li>Backend abstraction layer for Multipass/LXD operations</li>
+                    <li>Template system for environment configurations</li>
+                    <li>Configuration management with JSON settings</li>
+                    <li>Integration with system terminal emulators</li>
+                </ul>
+
+                <h3>Available Templates</h3>
+                <ul>
+                    <li>Node.js Development Environment</li>
+                    <li>Python Development Environment</li>
+                    <li>Go Development Environment</li>
+                    <li>Rust Development Environment</li>
+                    <li>Java Development Environment</li>
+                    <li>Docker Development Environment</li>
+                    <li>Full Stack Web Development</li>
+                    <li>Data Science Environment</li>
+                    <li>DevOps Environment</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Isolated development environment management</li>
+                    <li>Team development environment standardization</li>
+                    <li>Multi-language project development</li>
+                    <li>Educational programming environment setup</li>
+                    <li>DevOps and infrastructure tool testing</li>
+                    <li>Container and virtualization learning</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>Automatic environment provisioning and configuration</li>
+                    <li>Resource allocation and performance optimization</li>
+                    <li>Directory synchronization between host and guest</li>
+                    <li>Template-based environment customization</li>
+                    <li>Multi-backend virtualization support</li>
+                    <li>Integrated terminal and shell access</li>
+                    <li>Configuration persistence and management</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 10: Missing Persons App -->
+    <div id="modal10" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal10')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/missing-personapp" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Missing Persons App</a></h2>
+            <div class="modal-meta">2025 • Software Development • JavaScript, React, Node.js, PostgreSQL</div>
+
+            <div class="modal-images">
+                <img src="images/placeholder10.jpg" alt="Missing Persons Interface" class="modal-image" onclick="viewFullImage('images/placeholder10.jpg')">
+                <img src="images/placeholder11.jpg" alt="Mobile Application" class="modal-image" onclick="viewFullImage('images/placeholder11.jpg')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>The Missing Persons App is a comprehensive full-stack management system designed specifically for Kenya to facilitate coordination between law enforcement agencies, NGOs, and the public in locating missing individuals and reuniting families. The system provides a centralized database with web and mobile interfaces for efficient case management and community engagement.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Centralized Database:</strong> National database for all missing persons reports</li>
+                    <li><strong>Mobile Application:</strong> User-friendly interface for reporting and tracking</li>
+                    <li><strong>Real-time Alerts:</strong> GPS-based notifications for community members</li>
+                    <li><strong>Multi-platform Access:</strong> Web and mobile interfaces for different user types</li>
+                    <li><strong>Integration Capabilities:</strong> Works with existing systems (DCI, Kenya Red Cross)</li>
+                    <li><strong>AI-Powered Tools:</strong> Facial recognition and age progression features</li>
+                    <li><strong>Privacy-Compliant:</strong> Adheres to Kenyan data protection laws</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>JavaScript:</strong> Core programming language</li>
+                    <li><strong>React:</strong> Web frontend framework</li>
+                    <li><strong>React Native:</strong> Mobile application framework</li>
+                    <li><strong>Node.js/Express:</strong> Backend API and services</li>
+                    <li><strong>Python:</strong> AI/ML processing and analytics</li>
+                    <li><strong>PostgreSQL:</strong> Primary database</li>
+                    <li><strong>Redis:</strong> Caching and session management</li>
+                </ul>
+
+                <h3>System Architecture</h3>
+                <ul>
+                    <li>Mobile app (React Native) for public reporting</li>
+                    <li>Web frontend (React) for administrative access</li>
+                    <li>API Gateway (Express.js) for service orchestration</li>
+                    <li>Backend services (Node.js/Python) for business logic</li>
+                    <li>Database layer (PostgreSQL + Redis) for data persistence</li>
+                    <li>Integration layer for external systems and APIs</li>
+                </ul>
+
+                <h3>Key Components</h3>
+                <ul>
+                    <li>Backend API for user authentication and data management</li>
+                    <li>Web frontend with administrative dashboard and search interface</li>
+                    <li>Mobile application with offline capabilities and GPS tracking</li>
+                    <li>Database with user management, case records, and audit trails</li>
+                    <li>AI/ML services for facial recognition and pattern analysis</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Law enforcement case management and coordination</li>
+                    <li>NGO and community organization support</li>
+                    <li>Public reporting and awareness campaigns</li>
+                    <li>Family reunification assistance</li>
+                    <li>Crisis response and emergency management</li>
+                    <li>Data analytics for missing persons patterns</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>End-to-end encryption for sensitive case data</li>
+                    <li>Role-based access control for different user types</li>
+                    <li>Real-time notifications and alert systems</li>
+                    <li>GPS tracking and location-based services</li>
+                    <li>Offline data synchronization for mobile users</li>
+                    <li>Integration with external law enforcement systems</li>
+                    <li>Comprehensive audit trails and reporting</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 11: Archidetect -->
+    <div id="modal11" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal11')">&times;</span>
+            <h2 class="modal-title"><a href="https://github.com/Jim-Karanja/archidetect" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Archidetect</a></h2>
+            <div class="modal-meta">2025 • Software Development • Python, Ollama, AI</div>
+
+            <div class="modal-images">
+                <img src="images/archidetect.jpg" alt="Archidetect CLI Interface" class="modal-image" onclick="viewFullImage('images/archidetect.jpg')">
+                <img src="images/archdetect2.jpg" alt="Error Diagnosis Output" class="modal-image" onclick="viewFullImage('images/archdetect2.jpg')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Project Overview</h3>
+                <p>Archidetect is an AI-powered command-line tool designed to help troubleshoot and resolve Arch Linux errors using locally running language models via Ollama. The tool connects to a local Ollama server and uses models like Mistral to analyze system errors and provide intelligent diagnostic advice and solutions.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>AI-Powered Diagnostics:</strong> Uses local LLMs to analyze Arch Linux errors</li>
+                    <li><strong>Step-by-Step Solutions:</strong> Provides detailed troubleshooting guidance</li>
+                    <li><strong>Local Processing:</strong> Runs entirely offline using local language models</li>
+                    <li><strong>Interactive CLI:</strong> User-friendly command-line interface for error input</li>
+                    <li><strong>Arch Linux Focused:</strong> Specialized knowledge of Arch Linux ecosystem</li>
+                    <li><strong>Command Suggestions:</strong> Recommends specific Arch Linux commands and fixes</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li><strong>Python:</strong> Core programming language (3.7+)</li>
+                    <li><strong>Ollama:</strong> Local LLM server and API</li>
+                    <li><strong>Mistral:</strong> Primary language model for analysis</li>
+                    <li><strong>Requests:</strong> HTTP client for Ollama API communication</li>
+                    <li><strong>Click:</strong> Command-line interface framework</li>
+                </ul>
+
+                <h3>System Architecture</h3>
+                <ul>
+                    <li>CLI application written in Python</li>
+                    <li>Integration with local Ollama server</li>
+                    <li>RESTful API communication for model queries</li>
+                    <li>Structured prompt engineering for Arch Linux expertise</li>
+                    <li>Output formatting for clear diagnostic reports</li>
+                </ul>
+
+                <h3>How It Works</h3>
+                <ul>
+                    <li>User pastes error message into the CLI tool</li>
+                    <li>Tool sends error to local Ollama server with Mistral model</li>
+                    <li>AI analyzes error in context of Arch Linux knowledge</li>
+                    <li>Generates step-by-step troubleshooting guide</li>
+                    <li>Provides specific commands and potential solutions</li>
+                </ul>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>Arch Linux system troubleshooting and maintenance</li>
+                    <li>Package management error resolution</li>
+                    <li>System configuration problem diagnosis</li>
+                    <li>Boot and startup issue analysis</li>
+                    <li>Dependency conflict resolution</li>
+                    <li>General Linux system administration assistance</li>
+                </ul>
+
+                <h3>System Capabilities</h3>
+                <ul>
+                    <li>Offline operation using local language models</li>
+                    <li>Privacy-preserving (no data sent to external services)</li>
+                    <li>Fast response times with local model inference</li>
+                    <li>Context-aware Arch Linux specific advice</li>
+                    <li>Structured output with clear action items</li>
+                    <li>Extensible prompt system for different error types</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("column");
+            if (c == "all") c = "";
+            for (i = 0; i < x.length; i++) {
+                w3RemoveClass(x[i], "show");
+                // Check if the element contains the class we are filtering for
+                if (x[i].className.indexOf(c) > -1) {
+                    w3AddClass(x[i], "show");
+                }
+            }
+        }
+
+        function w3AddClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                if (arr1.indexOf(arr2[i]) == -1) {
+                    element.className += " " + arr2[i];
+                }
+            }
+        }
+
+        function w3RemoveClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                while (arr1.indexOf(arr2[i]) > -1) {
+                    arr1.splice(arr1.indexOf(arr2[i]), 1);
+                }
+            }
+            element.className = arr1.join(" ");
+        }
+
+        // 2. Add 'active' class to the current button
+        var btnContainer = document.getElementById("myBtnContainer");
+        if (btnContainer) {
+            var btns = btnContainer.getElementsByClassName("btn");
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].addEventListener("click", function() {
+                    var current = btnContainer.getElementsByClassName("active");
+                    if (current.length > 0) {
+                        current[0].className = current[0].className.replace(" active", "");
+                    }
+                    this.className += " active";
+                });
+            }
+        }
+
+        // 3. Modal Functionality
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden"; // Prevent scrolling behind modal
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+            
+            // Check URL parameter to determine redirect
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromParam = urlParams.get('from');
+            
+            if (fromParam === 'services') {
+                // Came from index.html services section, go back there
+                window.location.href = "index.html#services";
+            } else {
+                // Came from elsewhere (e.g., Projects), stay on Blog.html
+                // Clear the hash and params
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        };
+
+        // Navigation toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show-menu');
+            });
+        }
+
+        // Close menu on link click
+        const navLinks = document.querySelectorAll('.nav_link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+            });
+        });
+
+        filterSelection("all");
+
+        // Check for hash in URL and open corresponding modal
+        window.addEventListener('DOMContentLoaded', function() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#modal')) {
+                const modalId = hash.substring(1);
+                setTimeout(() => {
+                    openModal(modalId);
+                }, 100);
+            }
+        });
+    </script>
+    <script src="swipperbundle.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>

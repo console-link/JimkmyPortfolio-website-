@@ -31,7 +31,7 @@ const skillsContent = document.getElementsByClassName('skills__content'),
 
 function toggleSkills() {
   let itemClass =this.parentNode.className
-  for ( i = 0; i < skillsContent.length; i++) {
+  for (let i = 0; i < skillsContent.length; i++) {
     skillsContent[i].className = 'skills__content skills__close'
   }
   if (itemClass === 'skills__content skills__close') {
@@ -61,12 +61,28 @@ tabs.forEach(tab => {
   })
 })
 
+/* Expand work experience details */
+const experienceToggles = document.querySelectorAll('.experience-card__toggle')
+experienceToggles.forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const details = document.getElementById(toggle.getAttribute('aria-controls'))
+    if (!details) return
+
+    const expanded = toggle.getAttribute('aria-expanded') === 'true'
+    details.hidden = expanded
+    toggle.setAttribute('aria-expanded', String(!expanded))
+    toggle.firstChild.textContent = expanded ? 'View More ' : 'View Less '
+    toggle.querySelector('i').classList.toggle('uil-arrow-right', expanded)
+    toggle.querySelector('i').classList.toggle('uil-arrow-up', !expanded)
+  })
+})
+
 
 /* Qualification tabs*/
 /* swiper slides portfolio*/
 let swiper = new Swiper(".portfolio__container", {
        cssMode: true,
-       loop: true,
+       loop: false,
 
        navigation: {
          nextEl: ".swiper-button-next",
@@ -91,12 +107,15 @@ function scrollActive(){
     sections.forEach(current =>{
         const sectionHeight = current.offsetHeight;
         const sectionTop = current.offsetTop - 50;
-        sectionId = current.getAttribute('id')
+        const sectionId = current.getAttribute('id')
+        const activeLink = sectionId ? document.querySelector('.nav_menu a[href*=' + sectionId + ']') : null
+
+        if (!activeLink) return
 
         if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-            document.querySelector('.nav_menu a[href*=' + sectionId + ']').classList.add('active-link')
+            activeLink.classList.add('active-link')
         }else{
-            document.querySelector('.nav_menu a[href*=' + sectionId + ']').classList.remove('active-link')
+            activeLink.classList.remove('active-link')
         }
     })
 }
@@ -107,6 +126,7 @@ window.addEventListener('scroll', scrollActive)
 /*==================== CHANGE BACKGROUND HEADER ====================*/
 function scrollHeader(){
     const nav = document.getElementById('header')
+    if (!nav) return
     // When the scroll is greater than 200 viewport height, add the scroll-header class to the header tag
     if(this.scrollY >= 80) nav.classList.add('scroll-header'); else nav.classList.remove('scroll-header')
 }
@@ -114,6 +134,7 @@ window.addEventListener('scroll', scrollHeader)
 
 function scrollUp(){
     const scrollUp = document.getElementById('scroll-up');
+    if (!scrollUp) return
     // When the scroll is higher than 560 viewport height, add the show-scroll class to the a tag with the scroll-top class
     if(this.scrollY >= 560) scrollUp.classList.add('show-scroll'); else scrollUp.classList.remove('show-scroll')
 }
@@ -123,6 +144,7 @@ window.addEventListener('scroll', scrollUp)
 const themeButton = document.getElementById('theme-button')
 const darkTheme = 'dark-theme'
 const iconTheme = 'uil-sun'
+const lightIcon = 'uil-moon'
 
 // Previously selected topic (if user selected)
 const selectedTheme = localStorage.getItem('selected-theme')
@@ -130,20 +152,22 @@ const selectedIcon = localStorage.getItem('selected-icon')
 
 // We obtain the current theme that the interface has by validating the dark-theme class
 const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
+const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-sun' : 'uil-moon'
 
 // We validate if the user previously chose a topic
-if (selectedTheme) {
+if (themeButton && selectedTheme) {
   // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
   document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-  themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
+  themeButton.classList.remove(iconTheme, lightIcon)
+  themeButton.classList.add(selectedTheme === 'dark' ? iconTheme : lightIcon)
 }
 
 // Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
+if (themeButton) themeButton.addEventListener('click', () => {
     // Add or remove the dark / icon theme
     document.body.classList.toggle(darkTheme)
-    themeButton.classList.toggle(iconTheme)
+    themeButton.classList.remove(iconTheme, lightIcon)
+    themeButton.classList.add(document.body.classList.contains(darkTheme) ? iconTheme : lightIcon)
     // We save the theme and the current icon that the user chose
     localStorage.setItem('selected-theme', getCurrentTheme())
     localStorage.setItem('selected-icon', getCurrentIcon())
