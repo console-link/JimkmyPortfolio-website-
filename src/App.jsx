@@ -139,7 +139,7 @@ export default function App() {
               <a className="text-link" href="mailto:karanja.thanju12@gmail.com">karanja.thanju12@gmail.com <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
             </div>
             <div className="hero-links">
-              <a href="https://github.com/Jim-Karanja" target="_blank" rel="noreferrer"><i className="uil uil-github" aria-hidden="true" /> GitHub</a>
+              <a href="https://github.com/console-link" target="_blank" rel="noreferrer"><i className="uil uil-github" aria-hidden="true" /> GitHub</a>
               <a href="https://www.linkedin.com/in/james-karanja-a24721268/" target="_blank" rel="noreferrer"><i className="uil uil-linkedin" aria-hidden="true" /> LinkedIn</a>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function App() {
               <a href="mailto:karanja.thanju12@gmail.com"><span>Email</span>karanja.thanju12@gmail.com<i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
               <a href="tel:+254717655416"><span>Phone</span>+254 717 655 416<i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
               <a href="https://www.linkedin.com/in/james-karanja-a24721268/" target="_blank" rel="noreferrer"><span>LinkedIn</span>James Karanja<i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
-              <a href="https://github.com/Jim-Karanja" target="_blank" rel="noreferrer"><span>GitHub</span>Jim-Karanja<i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
+              <a href="https://github.com/console-link" target="_blank" rel="noreferrer"><span>GitHub</span>console-link<i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
             </div>
           </div>
         </section>
