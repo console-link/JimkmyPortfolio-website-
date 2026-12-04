@@ -23,4 +23,4 @@ jobs:
           build-args: |
             VITE_SUPABASE_URL=${{ vars.VITE_SUPABASE_URL }}
             VITE_SUPABASE_ANON_KEY=${{ vars.VITE_SUPABASE_ANON_KEY }}
-          tags: ghcr.io/${{ github.repository_owner }}/portfolio:1.0.3
+          tags: ghcr.io/${{ github.repository_owner }}/portfolio:1.0.4
