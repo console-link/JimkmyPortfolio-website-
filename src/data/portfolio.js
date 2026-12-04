@@ -115,6 +115,25 @@ export const competencies = [
 
 export const featuredProjects = [
   {
+    slug: 'two-node-kubernetes-platform',
+    title: 'Two-Node Kubernetes Platform & GitOps Delivery',
+    summary: 'A self-hosted two-node Kubernetes cluster with a private registry, operational dashboards, Ansible automation, and GitHub-to-Argo CD delivery.',
+    category: 'Platform engineering',
+    imageUrl: '/images/kubernetes-platform/headlamp.png',
+    galleryImages: [
+      { src: '/images/kubernetes-platform/headlamp.png', alt: 'Headlamp overview of the Kubernetes cluster, node readiness, and workload events.', wide: true },
+      { src: '/images/kubernetes-platform/okd-console.png', alt: 'OKD console showing Kubernetes workloads in a familiar OpenShift-style interface.', wide: true },
+      { src: '/images/kubernetes-platform/argocd.png', alt: 'Argo CD application view showing the console deployment and its Kubernetes resources.', wide: true },
+      { src: '/images/kubernetes-platform/harbor.png', alt: 'Harbor registry projects used to store and distribute container images.', wide: true },
+      { src: '/images/kubernetes-platform/semaphore.png', alt: 'Semaphore history for Ansible automation runs against the lab nodes.', wide: true },
+      { src: '/images/kubernetes-platform/github-actions.png', alt: 'GitHub Actions build-and-deploy workflow runs.', wide: true },
+    ],
+    technologies: ['Kubernetes', 'Ansible', 'GitHub Actions', 'Harbor', 'Argo CD', 'Semaphore', 'Headlamp', 'Traefik'],
+    details: 'Bootstrapped a two-node Kubernetes lab with a master node and a consoleserver node, then connected the cluster to public DNS and Traefik ingress so its services could be reached by hostname. Headlamp provides a compact operations dashboard, while an OKD-based web console gives workloads a familiar OpenShift-style interface.\n\nBuilt a GitOps delivery path around GitHub Actions, Harbor, and Argo CD. A push to GitHub triggers an image build tagged with the source commit SHA and publishes it to Harbor. The workflow then updates the image tag in the deployment manifests; Argo CD watches that Git repository and synchronizes the desired state into the cluster. I verified the chain by matching the Harbor image tag to the CronJob image applied by Argo CD.\n\nAdded Semaphore as a UI for running and reviewing Ansible automation, including task templates, inventories, and run history. The combination supports repeatable node checks and operational tasks alongside declarative application delivery.\n\nA key troubleshooting lesson was that Harbor registry components placed on different nodes could lose image-upload streams across the lab network. I aligned the Harbor workloads and their local-path storage on the master node, after which the registry components were healthy together and the built image was available for GitOps sync. I also traced a TLS conflict between Harbor chart-managed certificates and Traefik termination, highlighting the need to keep DNS, ingress hostnames, certificate ownership, and registry client trust consistent.',
+    published: true,
+    featured: true,
+  },
+  {
     slug: 'multiportal-cluster-project',
     title: 'Multiportal Cluster Project',
     summary: 'A centralized view of application deployments across OpenShift clusters, with health, pod status, and direct console links.',

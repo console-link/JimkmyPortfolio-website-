@@ -1219,6 +1219,12 @@ select:focus-visible {
   object-fit: cover;
 }
 
+.project-gallery-grid img.project-gallery-image--wide {
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
 .project-gallery-grid figcaption {
   padding: .55rem .65rem;
   color: var(--muted);

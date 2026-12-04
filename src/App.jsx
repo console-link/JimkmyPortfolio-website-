@@ -344,6 +344,7 @@ function ProjectDialog({ project, onClose }) {
   const projectUrl = validExternalUrl(project.project_url || project.projectUrl)
   const sourceUrl = validExternalUrl(project.source_url || project.sourceUrl)
   const details = project.details || ''
+  const staticGallery = project.galleryImages || project.gallery_images || []
   const [gallery, setGallery] = useState([])
   const [galleryError, setGalleryError] = useState('')
   const [galleryLoading, setGalleryLoading] = useState(false)
@@ -385,6 +386,16 @@ function ProjectDialog({ project, onClose }) {
     }
   }, [project.id, project.title])
 
+  const projectGallery = [
+    ...staticGallery,
+    ...gallery.map((image) => ({
+      src: image.url,
+      alt: image.alt_text,
+      caption: image.alt_text,
+      key: image.storage_path,
+    })),
+  ]
+
   return (
     <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose()
@@ -400,16 +411,21 @@ function ProjectDialog({ project, onClose }) {
         <div className="dialog-details">
           {details.split(/\n\s*\n/).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        {(galleryLoading || galleryError || gallery.length > 0) && (
+        {(galleryLoading || galleryError || projectGallery.length > 0) && (
           <section className="project-gallery" aria-label={`${project.title} project images`}>
             {galleryLoading && <p className="muted">Loading project images…</p>}
             {galleryError && <p className="gallery-error" role="status">{galleryError}</p>}
-            {gallery.length > 0 && (
+            {projectGallery.length > 0 && (
               <div className="project-gallery-grid">
-                {gallery.map((image) => (
-                  <figure key={image.storage_path}>
-                    <img src={image.url} alt={image.alt_text} loading="lazy" />
-                    {image.alt_text && <figcaption>{image.alt_text}</figcaption>}
+                {projectGallery.map((image) => (
+                  <figure key={image.key || image.src}>
+                    <img
+                      className={image.wide ? 'project-gallery-image--wide' : undefined}
+                      src={image.src}
+                      alt={image.alt || ''}
+                      loading="lazy"
+                    />
+                    {image.caption && <figcaption>{image.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
