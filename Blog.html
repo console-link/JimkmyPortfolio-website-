@@ -215,6 +215,11 @@
         .modal-meta { color: var(--first-color); background-color: var(--first-color-lighter); padding: 0.4rem 1rem; border-radius: 2rem; font-size: var(--small-font-size); display: inline-block; margin-bottom: 1.5rem; }
         .modal-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
         .modal-image { width: 100%; height: 180px; object-fit: cover; border-radius: 0.5rem; cursor: pointer; }
+        .modal-image:focus-visible { outline: 3px solid var(--first-color); outline-offset: 3px; }
+        .full-image-viewer { position: fixed; z-index: 2000; inset: 0; display: grid; place-items: center; padding: 3.5rem 1rem 1rem; background: rgba(0, 0, 0, .94); cursor: zoom-out; }
+        .full-image-viewer img { display: block; max-width: 100%; max-height: calc(100vh - 5rem); object-fit: contain; cursor: default; }
+        .full-image-viewer-close { position: absolute; top: 1rem; right: 1rem; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%; background: rgba(17, 21, 28, .9); color: #fff; cursor: pointer; font-size: 1.8rem; }
+        .full-image-viewer-close:hover, .full-image-viewer-close:focus-visible { border-color: var(--first-color); color: var(--first-color); }
         .modal-content-text h3 { margin: 1.5rem 0 0.75rem; font-size: var(--h3-font-size); color: var(--first-color); position: relative; }
         .modal-content-text h3::after { content: ''; display: block; width: 50px; height: 3px; background: var(--first-color); margin-top: 5px; border-radius: 2px; }
         .modal-content-text p, .modal-content-text li { line-height: 1.6; margin-bottom: 0.8rem; }
@@ -1433,6 +1438,49 @@
         }
 
         // 3. Modal Functionality
+        function viewFullImage(imageUrl) {
+            if (!imageUrl) return;
+
+            const opener = document.activeElement;
+            const viewer = document.createElement('div');
+            const image = document.createElement('img');
+            const closeButton = document.createElement('button');
+
+            viewer.className = 'full-image-viewer';
+            viewer.setAttribute('role', 'dialog');
+            viewer.setAttribute('aria-modal', 'true');
+            viewer.setAttribute('aria-label', 'Full-size project image');
+            image.src = imageUrl;
+            image.alt = 'Full-size project image';
+            closeButton.className = 'full-image-viewer-close';
+            closeButton.type = 'button';
+            closeButton.setAttribute('aria-label', 'Close full-size image');
+            closeButton.textContent = '×';
+
+            function closeViewer() {
+                document.removeEventListener('keydown', handleViewerKeydown, true);
+                viewer.remove();
+                if (opener instanceof HTMLElement) opener.focus();
+            }
+
+            function handleViewerKeydown(event) {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    closeViewer();
+                }
+            }
+
+            closeButton.addEventListener('click', closeViewer);
+            viewer.addEventListener('click', (event) => {
+                if (event.target === viewer) closeViewer();
+            });
+            viewer.append(image, closeButton);
+            document.body.append(viewer);
+            document.addEventListener('keydown', handleViewerKeydown, true);
+            closeButton.focus();
+        }
+
         function openModal(modalId) {
             const modal = document.getElementById(modalId);
             if (modal) {
@@ -1491,6 +1539,18 @@
 
         // Check for hash in URL and open corresponding modal
         window.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.modal-image').forEach((image) => {
+                image.tabIndex = 0;
+                image.setAttribute('role', 'button');
+                image.setAttribute('aria-label', `View full-size image: ${image.alt || 'Project image'}`);
+                image.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        viewFullImage(image.currentSrc || image.src);
+                    }
+                });
+            });
+
             const hash = window.location.hash;
             if (hash && hash.startsWith('#modal')) {
                 const modalId = hash.substring(1);
