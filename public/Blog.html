@@ -220,6 +220,12 @@
         .full-image-viewer img { display: block; max-width: 100%; max-height: calc(100vh - 5rem); object-fit: contain; cursor: default; }
         .full-image-viewer-close { position: absolute; top: 1rem; right: 1rem; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%; background: rgba(17, 21, 28, .9); color: #fff; cursor: pointer; font-size: 1.8rem; }
         .full-image-viewer-close:hover, .full-image-viewer-close:focus-visible { border-color: var(--first-color); color: var(--first-color); }
+        .full-image-viewer-arrow { position: absolute; top: 50%; display: grid; width: 48px; height: 48px; place-items: center; transform: translateY(-50%); border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%; background: rgba(17, 21, 28, .9); color: #fff; cursor: pointer; font-size: 2rem; }
+        .full-image-viewer-arrow[hidden] { display: none; }
+        .full-image-viewer-arrow:hover, .full-image-viewer-arrow:focus-visible { border-color: var(--first-color); color: var(--first-color); }
+        .full-image-viewer-previous { left: 1rem; }
+        .full-image-viewer-next { right: 1rem; }
+        .full-image-viewer-count { position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%); margin: 0; padding: .35rem .7rem; border-radius: 1rem; background: rgba(17, 21, 28, .9); color: #fff; font-size: .8rem; }
         .modal-content-text h3 { margin: 1.5rem 0 0.75rem; font-size: var(--h3-font-size); color: var(--first-color); position: relative; }
         .modal-content-text h3::after { content: ''; display: block; width: 50px; height: 3px; background: var(--first-color); margin-top: 5px; border-radius: 2px; }
         .modal-content-text p, .modal-content-text li { line-height: 1.6; margin-bottom: 0.8rem; }
@@ -754,6 +760,13 @@
             <span class="modal-close" onclick="closeModal('modal12')">&times;</span>
             <h2 class="modal-title">Multiportal Cluster Project</h2>
             <div class="modal-meta">Safaricom PLC • Platform Engineering • Kubernetes, OpenShift, Docker, Jenkins</div>
+
+            <div class="modal-images">
+                <img src="/images/multiportal/portal-inventory.png" alt="Multiportal deployment inventory filtered by namespace" class="modal-image" onclick="viewFullImage(this.src)">
+                <img src="/images/multiportal/portal-overview.png" alt="Multiportal cluster health overview and deployment inventory" class="modal-image" onclick="viewFullImage(this.src)">
+                <img src="/images/multiportal/portal-health-dashboard.png" alt="Multiportal health dashboard with cluster deployment status" class="modal-image" onclick="viewFullImage(this.src)">
+                <img src="/images/multiportal/portal-deployment-inventory.png" alt="Multiportal deployment inventory with health status" class="modal-image" onclick="viewFullImage(this.src)">
+            </div>
 
             <div class="modal-content-text">
                 <h3>Project Overview</h3>
@@ -1442,20 +1455,53 @@
             if (!imageUrl) return;
 
             const opener = document.activeElement;
+            const activeModal = document.querySelector('.modal[style*="display: block"]');
+            const galleryImages = activeModal
+                ? Array.from(activeModal.querySelectorAll('.modal-image'))
+                : [];
+            const requestedUrl = new URL(imageUrl, document.baseURI).href;
+            let selectedIndex = galleryImages.findIndex((galleryImage) => (
+                galleryImage.currentSrc === requestedUrl || galleryImage.src === requestedUrl
+            ));
+
+            if (selectedIndex < 0) {
+                galleryImages.push({ src: requestedUrl, alt: 'Project image' });
+                selectedIndex = galleryImages.length - 1;
+            }
+
             const viewer = document.createElement('div');
             const image = document.createElement('img');
             const closeButton = document.createElement('button');
+            const previousButton = document.createElement('button');
+            const nextButton = document.createElement('button');
+            const count = document.createElement('p');
 
             viewer.className = 'full-image-viewer';
             viewer.setAttribute('role', 'dialog');
             viewer.setAttribute('aria-modal', 'true');
-            viewer.setAttribute('aria-label', 'Full-size project image');
-            image.src = imageUrl;
-            image.alt = 'Full-size project image';
+            viewer.setAttribute('aria-label', 'Project image viewer');
             closeButton.className = 'full-image-viewer-close';
             closeButton.type = 'button';
-            closeButton.setAttribute('aria-label', 'Close full-size image');
+            closeButton.setAttribute('aria-label', 'Close image viewer');
             closeButton.textContent = '×';
+            previousButton.className = 'full-image-viewer-arrow full-image-viewer-previous';
+            previousButton.type = 'button';
+            previousButton.setAttribute('aria-label', 'Previous image');
+            previousButton.textContent = '‹';
+            nextButton.className = 'full-image-viewer-arrow full-image-viewer-next';
+            nextButton.type = 'button';
+            nextButton.setAttribute('aria-label', 'Next image');
+            nextButton.textContent = '›';
+            count.className = 'full-image-viewer-count';
+            count.setAttribute('aria-live', 'polite');
+
+            function showImage(index) {
+                selectedIndex = (index + galleryImages.length) % galleryImages.length;
+                const selectedImage = galleryImages[selectedIndex];
+                image.src = selectedImage.currentSrc || selectedImage.src;
+                image.alt = selectedImage.alt || 'Project image';
+                count.textContent = `${selectedIndex + 1} / ${galleryImages.length}`;
+            }
 
             function closeViewer() {
                 document.removeEventListener('keydown', handleViewerKeydown, true);
@@ -1468,14 +1514,23 @@
                     event.preventDefault();
                     event.stopImmediatePropagation();
                     closeViewer();
+                } else if (galleryImages.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    showImage(selectedIndex + (event.key === 'ArrowRight' ? 1 : -1));
                 }
             }
 
             closeButton.addEventListener('click', closeViewer);
+            previousButton.addEventListener('click', () => showImage(selectedIndex - 1));
+            nextButton.addEventListener('click', () => showImage(selectedIndex + 1));
             viewer.addEventListener('click', (event) => {
                 if (event.target === viewer) closeViewer();
             });
-            viewer.append(image, closeButton);
+            previousButton.hidden = galleryImages.length < 2;
+            nextButton.hidden = galleryImages.length < 2;
+            showImage(selectedIndex);
+            viewer.append(image, previousButton, nextButton, count, closeButton);
             document.body.append(viewer);
             document.addEventListener('keydown', handleViewerKeydown, true);
             closeButton.focus();
