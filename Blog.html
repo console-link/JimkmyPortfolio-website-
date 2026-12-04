@@ -612,6 +612,14 @@
 
             <div class="portfolio__container">
                 <div class="column it-solutions">
+                    <div class="content" onclick="openModal('modal13')">
+                        <img src="/images/kubernetes-platform/headlamp.png" alt="Headlamp Kubernetes cluster dashboard">
+                        <h4>Two-Node Kubernetes Platform</h4>
+                        <p>Self-hosted Kubernetes with GitHub Actions, Harbor, and Argo CD GitOps delivery, plus dashboards and Ansible automation.</p>
+                    </div>
+                </div>
+
+                <div class="column it-solutions">
                     <div class="content" onclick="openModal('modal12')">
                         <div class="project-illustration"><i class="uil uil-server-network"></i></div>
                         <h4>Multiportal Cluster Project</h4>
@@ -698,6 +706,42 @@
     <a href="#" class="scrollup" id="scroll-up">
         <i class="uil uil-angle-double-up scrollup__icon"></i>
     </a>
+
+    <!-- Modal 13: Two-Node Kubernetes Platform -->
+    <div id="modal13" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal13')">&times;</span>
+            <h2 class="modal-title">Two-Node Kubernetes Platform &amp; GitOps Delivery</h2>
+            <div class="modal-meta">Platform Engineering • Kubernetes, Ansible, GitHub Actions, Harbor, Argo CD, Semaphore</div>
+
+            <div class="modal-images">
+                <img src="/images/kubernetes-platform/headlamp.png" alt="Headlamp Kubernetes cluster dashboard" class="modal-image" onclick="viewFullImage('/images/kubernetes-platform/headlamp.png')">
+                <img src="/images/kubernetes-platform/okd-console.png" alt="OKD console showing cluster deployments" class="modal-image" onclick="viewFullImage('/images/kubernetes-platform/okd-console.png')">
+                <img src="/images/kubernetes-platform/argocd.png" alt="Argo CD application sync and resource tree" class="modal-image" onclick="viewFullImage('/images/kubernetes-platform/argocd.png')">
+                <img src="/images/kubernetes-platform/harbor.png" alt="Harbor projects and container repositories" class="modal-image" onclick="viewFullImage('/images/kubernetes-platform/harbor.png')">
+                <img src="/images/kubernetes-platform/semaphore.png" alt="Semaphore Ansible task run history" class="modal-image" onclick="viewFullImage('/images/kubernetes-platform/semaphore.png')">
+                <img src="/images/kubernetes-platform/github-actions.png" alt="GitHub Actions build and deploy workflow" class="modal-image" onclick="viewFullImage('/images/kubernetes-platform/github-actions.png')">
+            </div>
+
+            <div class="modal-content-text">
+                <h3>Cluster and operations</h3>
+                <p>Bootstrapped a two-node Kubernetes lab with a master node and a consoleserver node. Traefik ingress and DNS hostnames expose platform services. Headlamp provides a cluster operations dashboard, and an OKD-based console provides a familiar OpenShift-style view of Kubernetes workloads.</p>
+                <p>Harbor stores container images, while Semaphore provides a web interface for running and reviewing Ansible automation against the lab nodes.</p>
+
+                <h3>GitHub-to-cluster delivery</h3>
+                <ol>
+                    <li>A push to GitHub starts the GitHub Actions build-and-deploy workflow.</li>
+                    <li>The workflow builds an image tagged with the source commit SHA and pushes it to Harbor.</li>
+                    <li>The workflow updates the image tag in the deployment manifests in Git.</li>
+                    <li>Argo CD watches the repository and synchronizes the desired state into Kubernetes.</li>
+                    <li>The deployed workload image tag can be compared with the Harbor tag to verify the release.</li>
+                </ol>
+
+                <h3>Reliability lessons</h3>
+                <p>Harbor image uploads initially failed when registry components were spread across nodes and streams crossed the lab network. Aligning the Harbor workloads and their local-path storage on the master node restored a healthy registry path. I also diagnosed a TLS ownership conflict between Harbor chart-managed certificates and Traefik termination, reinforcing the need to align DNS, ingress, certificates, and container runtime trust.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Modal 12: Multiportal Cluster Project -->
     <div id="modal12" class="modal">

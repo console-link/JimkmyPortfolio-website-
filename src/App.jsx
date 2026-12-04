@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import AdminPage from './AdminPage.jsx'
 import {
   competencies,
@@ -26,7 +26,6 @@ function validExternalUrl(value) {
 export default function App() {
   const [session, setSession] = useState(null)
   const [filter, setFilter] = useState('All')
-  const [activeProject, setActiveProject] = useState(null)
   const [remoteProjects, setRemoteProjects] = useState([])
   const [projectError, setProjectError] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -73,19 +72,6 @@ export default function App() {
       active = false
     }
   }, [])
-
-  useEffect(() => {
-    if (!activeProject) return undefined
-    function closeOnEscape(event) {
-      if (event.key === 'Escape') setActiveProject(null)
-    }
-    document.addEventListener('keydown', closeOnEscape)
-    document.body.classList.add('modal-open')
-    return () => {
-      document.removeEventListener('keydown', closeOnEscape)
-      document.body.classList.remove('modal-open')
-    }
-  }, [activeProject])
 
   const allProjects = useMemo(() => mergeProjects(remoteProjects), [remoteProjects])
   const projectCategories = useMemo(
@@ -262,7 +248,7 @@ export default function App() {
           {supabaseConfigError && <p className="cms-notice" role="status">Project editor setup: {supabaseConfigError}</p>}
           <div className="projects-grid">
             {visibleProjects.map((project, index) => (
-              <ProjectCard project={project} index={index} onOpen={setActiveProject} key={project.slug} />
+              <ProjectCard project={project} index={index} key={project.slug} />
             ))}
           </div>
           <a className="archive-link" href="/Blog.html">Explore the full project archive <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
@@ -293,7 +279,6 @@ export default function App() {
         <span>© {new Date().getFullYear()} James</span>
       </footer>
 
-      {activeProject && <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />}
     </>
   )
 }
@@ -307,14 +292,14 @@ function SectionHeading({ index, title, accent, label }) {
   )
 }
 
-function ProjectCard({ project, index, onOpen }) {
+function ProjectCard({ project, index }) {
   const projectUrl = validExternalUrl(project.project_url || project.projectUrl)
   const sourceUrl = validExternalUrl(project.source_url || project.sourceUrl)
   const legacyUrl = project.legacyUrl || project.legacy_url
 
   return (
     <article className={`project-card${project.featured ? ' project-card--featured' : ''}`}>
-      <button className="project-card-main" type="button" onClick={() => onOpen(project)} aria-label={`Read about ${project.title}`}>
+      <a className="project-card-main" href={legacyUrl || '/Blog.html'} aria-label={`Read about ${project.title} in the project archive`}>
         <div className="project-image">
           {project.imageUrl || project.image_url
             ? <img src={project.imageUrl || project.image_url} alt="" loading="lazy" />
@@ -330,201 +315,12 @@ function ProjectCard({ project, index, onOpen }) {
             {(project.technologies ?? []).slice(0, 4).map((technology) => <span key={technology}>{technology}</span>)}
           </div>
         </div>
-      </button>
+      </a>
       <div className="project-actions">
-        {legacyUrl && <a href={legacyUrl}>Project details <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>}
+        <a href={legacyUrl || '/Blog.html'}>Project details <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>
         {projectUrl && <a href={projectUrl} target="_blank" rel="noreferrer">Live project <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>}
         {sourceUrl && <a href={sourceUrl} target="_blank" rel="noreferrer">Source code <i className="uil uil-github" aria-hidden="true" /></a>}
       </div>
     </article>
-  )
-}
-
-function ProjectDialog({ project, onClose }) {
-  const projectUrl = validExternalUrl(project.project_url || project.projectUrl)
-  const sourceUrl = validExternalUrl(project.source_url || project.sourceUrl)
-  const details = project.details || ''
-  const staticGallery = project.galleryImages || project.gallery_images || []
-  const [gallery, setGallery] = useState([])
-  const [galleryError, setGalleryError] = useState('')
-  const [galleryLoading, setGalleryLoading] = useState(false)
-  const [selectedImageIndex, setSelectedImageIndex] = useState(null)
-  const imageViewerCloseRef = useRef(null)
-  const imageViewerOpenerRef = useRef(null)
-
-  useEffect(() => {
-    setGallery([])
-    setGalleryError('')
-    if (!supabase || !project.id) {
-      setGalleryLoading(false)
-      return undefined
-    }
-    let active = true
-    setGalleryLoading(true)
-    supabase
-      .from('project_images')
-      .select('storage_path, alt_text, sort_order')
-      .eq('project_id', project.id)
-      .order('sort_order')
-      .order('created_at')
-      .then(({ data, error }) => {
-        if (!active) return
-        if (error) {
-          setGalleryError(`Could not load project images: ${error.message}`)
-        } else {
-          setGallery((data ?? []).map((image) => ({
-            ...image,
-            url: supabase.storage.from('project-images').getPublicUrl(image.storage_path).data.publicUrl,
-          })))
-        }
-        setGalleryLoading(false)
-      })
-      .catch((error) => {
-        if (!active) return
-        setGalleryError(`Could not load project images: ${error.message}`)
-        setGalleryLoading(false)
-      })
-    return () => {
-      active = false
-    }
-  }, [project.id, project.title])
-
-  const projectGallery = [
-    ...staticGallery,
-    ...gallery.map((image) => ({
-      src: image.url,
-      alt: image.alt_text,
-      caption: image.alt_text,
-      key: image.storage_path,
-    })),
-  ]
-
-  useEffect(() => {
-    if (selectedImageIndex === null) return undefined
-
-    function handleGalleryKeyDown(event) {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        event.stopImmediatePropagation()
-        setSelectedImageIndex(null)
-      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault()
-        event.stopImmediatePropagation()
-        const direction = event.key === 'ArrowRight' ? 1 : -1
-        setSelectedImageIndex((index) => (index + direction + projectGallery.length) % projectGallery.length)
-      }
-    }
-
-    window.addEventListener('keydown', handleGalleryKeyDown, true)
-    return () => window.removeEventListener('keydown', handleGalleryKeyDown, true)
-  }, [selectedImageIndex, projectGallery.length])
-
-  useEffect(() => {
-    if (selectedImageIndex === null) {
-      imageViewerOpenerRef.current?.focus()
-    } else {
-      imageViewerCloseRef.current?.focus()
-    }
-  }, [selectedImageIndex])
-
-  return (
-    <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose()
-    }}>
-      <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-        <button className="dialog-close" type="button" onClick={onClose} aria-label="Close project details"><i className="uil uil-times" aria-hidden="true" /></button>
-        <p className="eyebrow">{project.category}</p>
-        <h2 id="dialog-title">{project.title}</h2>
-        <p className="dialog-summary">{project.summary}</p>
-        <div className="technology-list">
-          {(project.technologies ?? []).map((technology) => <span key={technology}>{technology}</span>)}
-        </div>
-        <div className="dialog-details">
-          {details.split(/\n\s*\n/).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-        {(galleryLoading || galleryError || projectGallery.length > 0) && (
-          <section className="project-gallery" aria-label={`${project.title} project images`}>
-            {galleryLoading && <p className="muted">Loading project images…</p>}
-            {galleryError && <p className="gallery-error" role="status">{galleryError}</p>}
-            {projectGallery.length > 0 && (
-              <div className="project-gallery-grid">
-                {projectGallery.map((image, index) => (
-                  <figure key={image.key || image.src}>
-                    <button
-                      className="project-gallery-image-button"
-                      type="button"
-                      onClick={(event) => {
-                        imageViewerOpenerRef.current = event.currentTarget
-                        setSelectedImageIndex(index)
-                      }}
-                      aria-label={`View image ${index + 1} of ${projectGallery.length}${image.alt ? `: ${image.alt}` : ''}`}
-                    >
-                      <img
-                        className={image.wide ? 'project-gallery-image--wide' : undefined}
-                        src={image.src}
-                        alt=""
-                        loading="lazy"
-                      />
-                    </button>
-                    {image.caption && <figcaption>{image.caption}</figcaption>}
-                  </figure>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
-        {selectedImageIndex !== null && projectGallery[selectedImageIndex] && (
-          <div
-            className="image-viewer-backdrop"
-            role="presentation"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setSelectedImageIndex(null)
-            }}
-          >
-            <section className="image-viewer" role="dialog" aria-modal="true" aria-label="Project image viewer">
-              <button
-                className="image-viewer-close"
-                ref={imageViewerCloseRef}
-                type="button"
-                onClick={() => setSelectedImageIndex(null)}
-                aria-label="Close image viewer"
-              >
-                <i className="uil uil-times" aria-hidden="true" />
-              </button>
-              <button
-                className="image-viewer-arrow image-viewer-arrow--previous"
-                type="button"
-                onClick={() => setSelectedImageIndex((index) => (index - 1 + projectGallery.length) % projectGallery.length)}
-                aria-label="Previous image"
-              >
-                <i className="uil uil-angle-left-b" aria-hidden="true" />
-              </button>
-              <img
-                className="image-viewer-image"
-                src={projectGallery[selectedImageIndex].src}
-                alt={projectGallery[selectedImageIndex].alt || ''}
-              />
-              <button
-                className="image-viewer-arrow image-viewer-arrow--next"
-                type="button"
-                onClick={() => setSelectedImageIndex((index) => (index + 1) % projectGallery.length)}
-                aria-label="Next image"
-              >
-                <i className="uil uil-angle-right-b" aria-hidden="true" />
-              </button>
-              <p className="image-viewer-count" aria-live="polite">
-                {selectedImageIndex + 1} / {projectGallery.length}
-                {projectGallery[selectedImageIndex].caption && ` · ${projectGallery[selectedImageIndex].caption}`}
-              </p>
-            </section>
-          </div>
-        )}
-        <div className="dialog-actions">
-          {projectUrl && <a className="button" href={projectUrl} target="_blank" rel="noreferrer">Visit project <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>}
-          {sourceUrl && <a className="button button--quiet" href={sourceUrl} target="_blank" rel="noreferrer">Source code <i className="uil uil-github" aria-hidden="true" /></a>}
-          {(project.legacyUrl || project.legacy_url) && <a className="text-link" href={project.legacyUrl || project.legacy_url}>Full archive entry <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>}
-        </div>
-      </section>
-    </div>
   )
 }
