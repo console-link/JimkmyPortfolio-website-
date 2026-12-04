@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import AdminPage from './AdminPage.jsx'
 import {
   competencies,
@@ -348,6 +348,9 @@ function ProjectDialog({ project, onClose }) {
   const [gallery, setGallery] = useState([])
   const [galleryError, setGalleryError] = useState('')
   const [galleryLoading, setGalleryLoading] = useState(false)
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null)
+  const imageViewerCloseRef = useRef(null)
+  const imageViewerOpenerRef = useRef(null)
 
   useEffect(() => {
     setGallery([])
@@ -396,6 +399,34 @@ function ProjectDialog({ project, onClose }) {
     })),
   ]
 
+  useEffect(() => {
+    if (selectedImageIndex === null) return undefined
+
+    function handleGalleryKeyDown(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        setSelectedImageIndex(null)
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        const direction = event.key === 'ArrowRight' ? 1 : -1
+        setSelectedImageIndex((index) => (index + direction + projectGallery.length) % projectGallery.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleGalleryKeyDown, true)
+    return () => window.removeEventListener('keydown', handleGalleryKeyDown, true)
+  }, [selectedImageIndex, projectGallery.length])
+
+  useEffect(() => {
+    if (selectedImageIndex === null) {
+      imageViewerOpenerRef.current?.focus()
+    } else {
+      imageViewerCloseRef.current?.focus()
+    }
+  }, [selectedImageIndex])
+
   return (
     <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose()
@@ -417,20 +448,76 @@ function ProjectDialog({ project, onClose }) {
             {galleryError && <p className="gallery-error" role="status">{galleryError}</p>}
             {projectGallery.length > 0 && (
               <div className="project-gallery-grid">
-                {projectGallery.map((image) => (
+                {projectGallery.map((image, index) => (
                   <figure key={image.key || image.src}>
-                    <img
-                      className={image.wide ? 'project-gallery-image--wide' : undefined}
-                      src={image.src}
-                      alt={image.alt || ''}
-                      loading="lazy"
-                    />
+                    <button
+                      className="project-gallery-image-button"
+                      type="button"
+                      onClick={(event) => {
+                        imageViewerOpenerRef.current = event.currentTarget
+                        setSelectedImageIndex(index)
+                      }}
+                      aria-label={`View image ${index + 1} of ${projectGallery.length}${image.alt ? `: ${image.alt}` : ''}`}
+                    >
+                      <img
+                        className={image.wide ? 'project-gallery-image--wide' : undefined}
+                        src={image.src}
+                        alt=""
+                        loading="lazy"
+                      />
+                    </button>
                     {image.caption && <figcaption>{image.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
             )}
           </section>
+        )}
+        {selectedImageIndex !== null && projectGallery[selectedImageIndex] && (
+          <div
+            className="image-viewer-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setSelectedImageIndex(null)
+            }}
+          >
+            <section className="image-viewer" role="dialog" aria-modal="true" aria-label="Project image viewer">
+              <button
+                className="image-viewer-close"
+                ref={imageViewerCloseRef}
+                type="button"
+                onClick={() => setSelectedImageIndex(null)}
+                aria-label="Close image viewer"
+              >
+                <i className="uil uil-times" aria-hidden="true" />
+              </button>
+              <button
+                className="image-viewer-arrow image-viewer-arrow--previous"
+                type="button"
+                onClick={() => setSelectedImageIndex((index) => (index - 1 + projectGallery.length) % projectGallery.length)}
+                aria-label="Previous image"
+              >
+                <i className="uil uil-angle-left-b" aria-hidden="true" />
+              </button>
+              <img
+                className="image-viewer-image"
+                src={projectGallery[selectedImageIndex].src}
+                alt={projectGallery[selectedImageIndex].alt || ''}
+              />
+              <button
+                className="image-viewer-arrow image-viewer-arrow--next"
+                type="button"
+                onClick={() => setSelectedImageIndex((index) => (index + 1) % projectGallery.length)}
+                aria-label="Next image"
+              >
+                <i className="uil uil-angle-right-b" aria-hidden="true" />
+              </button>
+              <p className="image-viewer-count" aria-live="polite">
+                {selectedImageIndex + 1} / {projectGallery.length}
+                {projectGallery[selectedImageIndex].caption && ` · ${projectGallery[selectedImageIndex].caption}`}
+              </p>
+            </section>
+          </div>
         )}
         <div className="dialog-actions">
           {projectUrl && <a className="button" href={projectUrl} target="_blank" rel="noreferrer">Visit project <i className="uil uil-arrow-up-right" aria-hidden="true" /></a>}
